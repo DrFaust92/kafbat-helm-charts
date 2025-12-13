@@ -48,5 +48,5 @@ jobs:
         run: |
           git checkout -
           helm package charts/kafka-ui
-          helm push kafka-ui-*.tgz oci://ghcr.io/${GITHUB_REPOSITORY_OWNER}/charts
+          helm push kafka-ui-*.tgz oci://ghcr.io/drfaust92/charts # for tests, change when needed
 
