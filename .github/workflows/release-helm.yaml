@@ -2,7 +2,7 @@ name: Release helm
 on:
   push:
     branches:
-      - oci-charts # TODO: to test on fork change to main
+      - oci-chart # TODO: to test on fork change to main
     paths:
       - "charts/**"
 
