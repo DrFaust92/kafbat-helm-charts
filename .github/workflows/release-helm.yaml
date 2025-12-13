@@ -9,6 +9,10 @@ on:
 jobs:
   release-helm:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write # to push chart release and create a release (helm/chart-releaser-action)
+      packages: write # needed for ghcr access
+      id-token: write # needed for keyless signing
     steps:
       - uses: actions/checkout@v3
         with:
@@ -33,3 +37,8 @@ jobs:
       - uses: rickstaa/action-create-tag@v1 #create new tag
         with:
           tag: "charts/kafka-ui-${{ env.HELM_VERSION }}"
+      - name: Push chart to GHCR
+        run: |
+          helm package charts/kafka-ui
+          helm push kafka-ui-*.tgz oci://ghcr.io/${GITHUB_REPOSITORY_OWNER}/charts
+
