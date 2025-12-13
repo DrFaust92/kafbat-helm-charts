@@ -46,6 +46,7 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
       - name: Push chart to GHCR
         run: |
+          git checkout -
           helm package charts/kafka-ui
           helm push kafka-ui-*.tgz oci://ghcr.io/${GITHUB_REPOSITORY_OWNER}/charts
 
