@@ -157,7 +157,7 @@ spec:
               mountPath: /kafka-ui/
             {{- end }}
             {{- if include "kafka-ui.dynamicConfigVolume.enabled" . }}
-            - name: dynamic-config
+            - name: kafka-ui-dynamic-config
               mountPath: /etc/kafkaui
             {{- end }}
           {{- end }}
@@ -185,7 +185,7 @@ spec:
             secretName: {{ .Values.yamlApplicationConfigSecret.name }}
         {{- end }}
         {{- if include "kafka-ui.dynamicConfigVolume.enabled" . }}
-        - name: dynamic-config
+        - name: kafka-ui-dynamic-config
           emptyDir: {}
         {{- end }}
       {{- end }}
